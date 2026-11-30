@@ -110,9 +110,9 @@ No autorizo que nadie use, instale, copie, modifique, distribuya ni integre este
 
 Licencias, instalación institucional y soporte: **emilianorascon177@gmail.com**
 
-### Nota para la Dirección de Tecnologías de la Información (DTI) del Poder Judicial
+### Nota para instituciones y empresas
 
-Este sistema no es una donación ni un trabajo hecho para la institución. Lo diseñé y programé por mi cuenta, con mi conocimiento del trabajo diario de las salas penales y del Juzgado de Control. Usarlo, replicarlo o «inspirarse» en su código para un desarrollo interno requiere una licencia comercial negociada conmigo. **No esperen que salga barato:** el precio corresponde a lo que resuelve, al tiempo que ahorra a cada juzgado y al soporte que requiere una implementación institucional. Para hablarlo: emilianorascon177@gmail.com.
+Redactor P17 es un desarrollo independiente: no es una donación ni un trabajo encargado por ninguna institución. Lo diseñé y programé por mi cuenta, a partir de mi experiencia en el trabajo diario de los juzgados penales. Usarlo, replicarlo o tomar su código como base para un desarrollo propio requiere una licencia comercial negociada conmigo. El precio corresponde a lo que resuelve, al tiempo que ahorra y al soporte que requiere cada implementación. Para hablarlo: emilianorascon177@gmail.com.
 
 ---
 
