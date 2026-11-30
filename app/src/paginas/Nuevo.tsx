@@ -63,7 +63,7 @@ export default function Nuevo() {
               <span className="flex items-center gap-2 font-bold">{m.nombre}
                 {m.id === sugerido?.id && <span className="rounded-full bg-acento-claro px-2 py-0.5 text-xs text-acento-hondo">Sugerido por el escrito</span>}</span>
               <span className="mt-0.5 block text-sm text-mudo">{m.descripcion}</span>
-              <span className="mt-1 block text-xs text-mudo">{m.variantes.length} borradores: {m.variantes.map((v) => v.nombre).join(", ")}</span>
+              <span className="mt-1 block text-xs text-mudo">{m.variantes.length === 1 ? "1 borrador" : `${m.variantes.length} borradores: ${m.variantes.map((v) => v.nombre).join(", ")}`}</span>
             </span>
             <ChevronRight className="shrink-0 text-mudo group-hover:text-acento" aria-hidden />
           </button>

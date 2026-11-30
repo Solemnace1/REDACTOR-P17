@@ -38,10 +38,14 @@ export function personas(p: Pregunta, items: any[]): Record<string, any> {
   items = (items || []).filter((i) => String(i?.nombre ?? "").trim());
   const plural = items.length > 1;
   const genero = items.length && items.every((i) => i.genero === "f") ? "f" : "m";
-  const [el, de, al, lic] = ART[clave(genero, plural)];
+  // Algunas calidades tienen género gramatical fijo: "la víctima" aunque sea un hombre.
+  const fijo = p.genero_gramatical;
+  const [el, de, al] = ART[clave(fijo || genero, plural)];
+  const lic = ART[clave(genero, plural)][3];
   const salida = items.map((i) => {
     const g = i.genero === "f" ? "f" : "m";
-    const [e1, d1, a1, l1] = ART[g];
+    const [e1, d1, a1] = ART[fijo || g];
+    const l1 = ART[g][3];
     const nombre = String(i.nombre).trim();
     return { ...i, nombre, NOMBRE: nombre.toUpperCase(), lic: `${e1} ${l1}`, el: e1, del: d1, al: a1, calidad: calidad(p, g, false) };
   });

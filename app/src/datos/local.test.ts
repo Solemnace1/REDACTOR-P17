@@ -20,7 +20,7 @@ async function falla(p: Promise<unknown>, codigo: string) {
 test("flujo completo en la base local", async () => {
   const r = await abrir();
   const machotes = await r.machotes();
-  expect(machotes).toHaveLength(6);
+  expect(machotes).toHaveLength(13);
   const m = machotes.find((x) => x.clave === "designacion_defensor")!;
   const jueza = await r.guardarFirmante({ nombre: "Lizbeth Chávez Jurado", genero: "f", cargo: "Jueza de Control",
     diseno: { fuente: "Garamond", interlineado: 1.5 } as any });

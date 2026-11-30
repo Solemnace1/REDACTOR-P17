@@ -9,7 +9,7 @@ import { generar } from "@/motor/generar";
 import { validar } from "@/motor/plantillas";
 import type { Machote } from "@/motor/tipos";
 
-const AYUDA = "{{campo}} pone una respuesta · {{campo|letra}} fecha o número en letras · {{campo|hora}} · {{campo|mayus}} · {{#si campo}}…{{/si}} · "
+const AYUDA = "{{campo}} pone una respuesta · {{campo|letra}} fecha o número en letras · {{campo|hora}} · {{campo|mayus}} · {{campo|capital}} · {{#si campo}}…{{/si}} · "
   + "{{#no campo}}…{{/no}} · {{#cada lista}}…{{/cada}} · {{>notificaciones}} bloque común · **negritas** · __cursivas__";
 
 /** Respuestas de ejemplo para ver el machote mientras se edita. */

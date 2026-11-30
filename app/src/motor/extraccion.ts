@@ -27,6 +27,12 @@ const TIPOS: [string, RegExp][] = [
   ["revocacion_defensor", /revoc/gi],
   ["renuncia_defensa", /renunci/gi],
   ["contestacion_ispj", /servicios previos|medidas cautelares .{0,40}vigent|supervisi[oó]n/gi],
+  ["formulacion_acusacion", /escrito de acusaci[oó]n|formula(?:r)? acusaci[oó]n|audiencia intermedia/gi],
+  ["audiencia_inicial_ija", /concluir el asunto|falta de disposici[oó]n|sin que pudieran arribar/gi],
+  ["sobreseimiento_mp", /no ejercicio|art[ií]culo 258|no fue impugnad/gi],
+  ["copia_registros", /registro audiovisual|audio y video|copia (?:simple|certificada)/gi],
+  ["cambio_correo", /(?:nuevo|diverso) correo|correo .{0,60}(?:dej[oó] de|sustitu)/gi],
+  ["revision_suspension", /suspensi[oó]n condicional|informe final|incumpli/gi],
 ];
 
 export function extraer(texto: string): Record<string, any> {

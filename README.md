@@ -26,7 +26,12 @@ Estudio Derecho y trabajé en el Poder Judicial del Estado de Chihuahua, incluid
 
 ## Qué hace
 
-1. **Eliges qué vas a acordar.** Trae seis tipos de acuerdo del Juzgado de Control: designación de defensor público, sobreseimiento por prescripción, remisión al Instituto de Justicia Alternativa, revocación de defensor particular, renuncia de defensa con plazo y contestación de oficio de Servicios Previos al Juicio. Si pegas el texto del escrito u oficio, el programa **sugiere el tipo** y **llena lo que encuentra**: causa, NUC, oficio, delito, imputado, víctima, promovente y fecha.
+1. **Eliges qué vas a acordar.** Trae trece tipos de acuerdo del Juzgado de Control, tomados de acuerdos reales (sin nombres ni fechas):
+   - **Defensa:** designación de defensor público, revocación de defensor particular y renuncia de defensa con plazo.
+   - **Etapas del proceso:** remisión al Instituto de Justicia Alternativa, audiencia inicial cuando el IJA no logra acuerdo y formulación de la acusación (audiencia intermedia, con los derechos de la víctima y de los acusados).
+   - **Terminación:** sobreseimiento por prescripción y sobreseimiento por determinación del MP no impugnada (art. 258).
+   - **Servicios Previos al Juicio:** contestación de oficio y revisión de la suspensión condicional.
+   - **Trámite:** copia de registros de audio y video, cambio de correo para notificaciones y prevención para aclarar una solicitud. Si pegas el texto del escrito u oficio, el programa **sugiere el tipo** y **llena lo que encuentra**: causa, NUC, oficio, delito, imputado, víctima, promovente y fecha.
 2. **Contestas un cuestionario corto**, una sección a la vez, **con la vista previa del acuerdo al lado**. Las preguntas que no aplican no aparecen (por ejemplo, la fecha del proveído solo se pide si venció el plazo). Al escribir un nombre, el programa propone si es hombre o mujer, y siempre se puede cambiar.
 3. **Recibes varios borradores del mismo acuerdo**, por ejemplo «Estándar», «Breve» y «Con requerimiento», o «Con tesis» y «Sin tesis». Cada uno trae:
    - **concordancia automática**: el/la/los/las, licenciado/licenciada, Juez/Jueza, C./CC., AMBAS/TODOS;
@@ -59,7 +64,7 @@ Además: bitácora de solo inserción (no se puede modificar), editor de machote
 
 - **Es un programa que se instala por usuario** (Windows, macOS, Linux) y **funciona sin internet**. Los datos viven en un archivo SQLite en la carpeta de datos de cada usuario. Se escribe de forma atómica (archivo temporal y luego renombrado) para que un apagón no lo corrompa.
 - **El motor de machotes** convierte las respuestas en texto jurídico. Un machote es texto con campos (`{{causa}}`), condiciones (`{{#si plazo_vencido}}…{{/si}}`), listas (`{{#cada imputados}}…{{/cada}}`), filtros (`{{fecha_recepcion|letra}}`) y bloques comunes del juzgado (`{{>notificaciones}}`, `{{>firma}}`). Si falta un dato, en su lugar queda **[EN ROJO]** y la revisión no deja terminar el acuerdo.
-- **El motor existe dos veces, idéntico:** en Python (servidor) y en TypeScript (programa). `data/paridad.json` guarda 31 casos (cada machote, cada borrador, con distintos imputados, géneros y datos faltantes). Las pruebas exigen que los dos motores produzcan **exactamente el mismo texto, los mismos faltantes y la misma revisión**.
+- **El motor existe dos veces, idéntico:** en Python (servidor) y en TypeScript (programa). `data/paridad.json` guarda 66 casos (cada machote, cada borrador, con distintos imputados, géneros y datos faltantes). Las pruebas exigen que los dos motores produzcan **exactamente el mismo texto, los mismos faltantes y la misma revisión**.
 - **Hay un puerto de conexión listo para una base de datos mayor.** Toda la app habla con una sola interfaz (`Repositorio`). Hoy usa el conector local. En *Ajustes → Dónde se guardan los acuerdos* se cambia al **servidor central del juzgado**: el servidor de este repositorio (`backend/`), con PostgreSQL, cuentas con rol (titular que aprueba, proyectista que redacta), flujo *borrador → en revisión → aprobado o devuelto*, control de versiones (si dos personas editan a la vez, se avisa) y campos sensibles cifrados. Aunque por ahora no se conecte a nada, el conector ya está probado y listo.
 - **La demo** es **un solo archivo HTML** con todo dentro (motor, SQLite en WebAssembly y letra). Corre en el navegador y guarda en el propio navegador. En la demo **no se descarga nada**: el Word y los respaldos son del programa instalado.
 

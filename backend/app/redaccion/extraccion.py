@@ -40,6 +40,12 @@ TIPOS = [
     ("revocacion_defensor", r"revoc"),
     ("renuncia_defensa", r"renunci"),
     ("contestacion_ispj", r"servicios previos|medidas cautelares .{0,40}vigent|supervisi[oó]n"),
+    ("formulacion_acusacion", r"escrito de acusaci[oó]n|formula(?:r)? acusaci[oó]n|audiencia intermedia"),
+    ("audiencia_inicial_ija", r"concluir el asunto|falta de disposici[oó]n|sin que pudieran arribar"),
+    ("sobreseimiento_mp", r"no ejercicio|art[ií]culo 258|no fue impugnad"),
+    ("copia_registros", r"registro audiovisual|audio y video|copia (?:simple|certificada)"),
+    ("cambio_correo", r"(?:nuevo|diverso) correo|correo .{0,60}(?:dej[oó] de|sustitu)"),
+    ("revision_suspension", r"suspensi[oó]n condicional|informe final|incumpli"),
 ]
 
 

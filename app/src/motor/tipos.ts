@@ -11,6 +11,7 @@ export interface Pregunta {
   multiple?: boolean;
   campos?: string[];
   calidad?: Record<string, string>;
+  genero_gramatical?: "m" | "f";
   notificar?: "correo" | "personal";
   titulo_notificacion?: string;
   destinatario?: string;

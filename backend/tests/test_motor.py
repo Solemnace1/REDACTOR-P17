@@ -120,6 +120,12 @@ def test_todos_los_machotes_generan_sin_huecos_con_datos_completos():
                 "vigentes": True,
                 "audiencia_fecha": "2026-10-19",
                 "audiencia_hora": "11:00",
+                "fojas": "6",
+                "promovente": [{"nombre": "Rosa Luna Paz", "genero": "f", "correo": "rl@ejemplo.mx"}],
+                "audiencia_celebrada": "2026-06-03",
+                "solicitud": "copias",
+                "que_aclarar": "precise la causa.",
+                "facilitador": [{"nombre": "Ana Paz", "genero": "f"}],
             }
         )
         for b in generar.generar(mc, base.PARCIALES, r, JUEZA):

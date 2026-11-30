@@ -4,7 +4,7 @@ genera los mismos borradores en el navegador; las pruebas de ambos lados usan lo
 Sintaxis de un machote:
     {{campo}}                     valor de una respuesta (o de un dato calculado)
     {{campo|letra|mayus}}         filtros: letra (fecha o número en letras), hora, cifra,
-                                  mayus, minus, lista ("A, B y C")
+                                  mayus, minus, capital (primera letra en mayúscula), lista ("A, B y C")
     {{#si campo}}…{{/si}}         solo si hay respuesta (o si es "sí"); también {{#si campo=valor}}
     {{#no campo}}…{{/no}}         solo si NO hay respuesta
     {{#cada lista}}…{{/cada}}     repite por cada persona o elemento; dentro, {{n}} es el número
@@ -86,6 +86,7 @@ def _fecha(v) -> date | None:
 FILTROS = {
     "mayus": lambda v: str(v).upper(),
     "minus": lambda v: str(v).lower(),
+    "capital": lambda v: str(v)[:1].upper() + str(v)[1:],
     "letra": lambda v: letras.fecha(_fecha(v)) if _fecha(v) else letras.numero(int(v)) if str(v).isdigit() else str(v),
     "hora": lambda v: (
         letras.hora(*map(int, str(v).split(":")[:2])) if re.fullmatch(r"\d{1,2}:\d{2}", str(v)) else str(v)

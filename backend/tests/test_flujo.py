@@ -25,7 +25,7 @@ async def _firmante(c, genero="f", **diseno):
 
 async def _machote(c, clave="designacion_defensor"):
     lista = (await c.get(f"{API}/machotes")).json()
-    assert len(lista) == 6
+    assert len(lista) == 13
     return next(m for m in lista if m["clave"] == clave)
 
 

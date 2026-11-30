@@ -37,11 +37,15 @@ def personas(p: dict, items: list[dict]) -> dict:
     items = [i for i in items if (i.get("nombre") or "").strip()]
     plural = len(items) > 1
     genero = "f" if items and all(i.get("genero") == "f" for i in items) else "m"
-    el, de, al, lic = ART[_clave(genero, plural)]
+    # Algunas calidades tienen género gramatical fijo: "la víctima" aunque sea un hombre.
+    fijo = p.get("genero_gramatical")
+    el, de, al, _ = ART[_clave(fijo or genero, plural)]
+    lic = ART[_clave(genero, plural)][3]
     salida = []
     for i in items:
         g = "f" if i.get("genero") == "f" else "m"
-        e1, d1, a1, l1 = ART[g]
+        e1, d1, a1, _ = ART[fijo or g]
+        l1 = ART[g][3]
         salida.append(
             {
                 **i,

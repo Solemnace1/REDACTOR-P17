@@ -71,6 +71,7 @@ const esDigito = (s: string) => /^\d+$/.test(s);
 export const FILTROS: Record<string, (v: any) => string> = {
   mayus: (v) => texto(v).toUpperCase(),
   minus: (v) => texto(v).toLowerCase(),
+  capital: (v) => texto(v).slice(0, 1).toUpperCase() + texto(v).slice(1),
   letra: (v) => {
     const f = letras.leerFecha(v);
     if (f) return letras.fecha(f);
