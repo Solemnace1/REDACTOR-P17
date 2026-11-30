@@ -1,0 +1,11 @@
+.venv
+__pycache__
+.pytest_cache
+.coverage
+tests
+.env
+app
+**/node_modules
+.git
+herramientas
+data

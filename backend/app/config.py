@@ -1,0 +1,58 @@
+"""Configuración de Redactor P17, leída de variables de entorno (ver .env.example)."""
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    entorno: str = "local"  # local | staging | produccion
+    database_url: str = "postgresql+asyncpg://p17:p17@localhost:5432/redactor"
+
+    # Secretos. En producción DEBEN venir del entorno.
+    jwt_secreto: str = "cambia-este-secreto-en-produccion-0123456789"
+    campo_clave: str = "rAcbmzfzSJKyKo2iqfxZ9IOCoRvXkTMlX5ohi4U08qw="  # Fernet, 32 bytes base64
+
+    access_minutos: int = 15
+    refresh_dias: int = 7
+    refresh_dias_recordarme: int = 30
+    cookie_seguro: bool = True
+    cookie_dominio: str | None = None
+
+    frontend_url: str = "http://localhost:5173"
+    cors_origenes: str = "http://localhost:5173"
+
+    exigir_2fa_titular: bool = True
+    max_escrito_kb: int = 200  # texto del escrito u oficio que se pega para extraer datos
+    login_por_minuto_ip: int = 5
+    fallos_para_bloqueo: int = 10
+    minutos_bloqueo: int = 15
+
+    # Correo: consola | smtp | resend
+    correo_backend: str = "consola"
+    correo_remitente: str = "Redactor P17 <avisos@ejemplo.mx>"
+    resend_api_key: str = ""
+    smtp_host: str = ""
+    smtp_puerto: int = 587
+    smtp_usuario: str = ""
+    smtp_contrasena: str = ""
+
+    sentry_dsn: str = ""
+
+    @property
+    def es_produccion(self) -> bool:
+        return self.entorno == "produccion"
+
+
+_SECRETOS_DEV = {"cambia-este-secreto-en-produccion-0123456789", "rAcbmzfzSJKyKo2iqfxZ9IOCoRvXkTMlX5ohi4U08qw="}
+
+
+@lru_cache
+def get_settings() -> Settings:
+    s = Settings()
+    # En producción nunca se arranca con los secretos de desarrollo de este repositorio.
+    if s.es_produccion and ({s.jwt_secreto, s.campo_clave} & _SECRETOS_DEV or not s.cookie_seguro):
+        raise RuntimeError("Configura JWT_SECRETO, CAMPO_CLAVE y COOKIE_SEGURO=true para producción.")
+    return s

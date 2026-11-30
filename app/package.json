@@ -1,0 +1,115 @@
+{
+  "name": "redactor-p17",
+  "productName": "Redactor P17",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Acuerdos del juzgado penal a partir de un cuestionario: varios borradores, revisión automática y Word con el diseño de cada juez.",
+  "author": "Emiliano Rascón (P17)",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:web": "tsc -b && vite build --mode web",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc -b --noEmit",
+    "escritorio": "vite build --mode escritorio && electron .",
+    "instalador": "vite build --mode escritorio && electron-builder --publish never",
+    "instalador:linux": "vite build --mode escritorio && electron-builder --linux AppImage --publish never"
+  },
+  "build": {
+    "appId": "mx.p17.redactor",
+    "productName": "Redactor P17",
+    "copyright": "© 2026 Emiliano Rascón · P17",
+    "directories": {
+      "output": "instaladores",
+      "buildResources": "recursos"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "recursos/icono.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Redactor P17"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "recursos/icono.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "recursos/icono.png",
+      "maintainer": "P17 <Solemnace1@users.noreply.github.com>",
+      "syncDesktopName": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Solemnace1",
+        "repo": "REDACTOR-P17",
+        "releaseType": "release"
+      }
+    ],
+    "artifactName": "Redactor-P17-${version}-${os}-${arch}.${ext}"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "docx": "^9.16.2",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^26.1.0",
+    "lucide-react": "^1.84.0",
+    "postcss": "^8.5.34",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "sql.js": "^1.17.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Solemnace1/REDACTOR-P17.git"
+  },
+  "homepage": "https://solemnace1.github.io/REDACTOR-P17/",
+  "desktopName": "redactor-p17.desktop"
+}

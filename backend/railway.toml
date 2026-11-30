@@ -1,0 +1,8 @@
+# Servidor central opcional de Redactor P17: servicio "api" + PostgreSQL.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "backend/Dockerfile"
+
+[deploy]
+healthcheckPath = "/api/v1/salud"
+restartPolicyType = "ON_FAILURE"

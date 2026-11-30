@@ -1,0 +1,24 @@
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-fondo text-tinta font-sans; }
+  :focus-visible { outline: 3px solid #0E5E57; outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: #CFE5E2; }
+  h1 { @apply text-2xl font-bold tracking-tight; }
+  h2 { @apply text-lg font-bold; }
+}
+
+@layer components {
+  .campo { @apply w-full rounded border border-linea bg-hoja px-3 py-2.5 text-base text-tinta placeholder:text-mudo/70
+    focus:border-acento focus:outline-none focus:ring-2 focus:ring-acento/25 disabled:bg-fondo; }
+  .etiqueta { @apply mb-1.5 block text-sm font-bold text-tinta-suave; }
+  .ayuda { @apply mt-1 text-xs text-mudo; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print { .no-imprimir { display: none !important; } }
