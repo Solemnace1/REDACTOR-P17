@@ -56,13 +56,21 @@ async function cargarSql(wasm?: string): Promise<SqlJsStatic> {
 export class RepositorioLocal implements Repositorio {
   readonly tipo = "local" as const;
   readonly descripcion = "Este equipo";
+  /** true si el navegador no deja guardar: todo funciona, pero se pierde al cerrar. */
+  soloMemoria = false;
   private constructor(private db: Database, private persistir: boolean) {}
 
   static async abrir(opciones: { bytes?: Uint8Array | null; persistir?: boolean; wasm?: string } = {}): Promise<RepositorioLocal> {
     const SQL = await cargarSql(opciones.wasm);
     const persistir = opciones.persistir ?? true;
-    const bytes = opciones.bytes !== undefined ? opciones.bytes : persistir ? await almacen.leer() : null;
-    const r = new RepositorioLocal(bytes ? new SQL.Database(bytes) : new SQL.Database(), persistir);
+    let bytes: Uint8Array | null = null, memoria = false;
+    if (opciones.bytes !== undefined) bytes = opciones.bytes;
+    else if (persistir) {
+      try { bytes = await almacen.leer(); }
+      catch { memoria = true; }
+    }
+    const r = new RepositorioLocal(bytes ? new SQL.Database(bytes) : new SQL.Database(), persistir && !memoria);
+    r.soloMemoria = memoria;
     r.db.exec(ESQUEMA);
     r.inicializar();
     await r.guardar();
@@ -90,7 +98,9 @@ export class RepositorioLocal implements Repositorio {
   }
 
   private async guardar() {
-    if (this.persistir) await almacen.guardar(this.db.export());
+    if (!this.persistir) return;
+    try { await almacen.guardar(this.db.export()); }
+    catch { this.persistir = false; this.soloMemoria = true; }
   }
 
   private registrar(accion: string, entidad: string, entidadId: string | null, proyectoId: string | null, detalle: Record<string, any> = {}) {

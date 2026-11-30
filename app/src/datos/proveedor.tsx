@@ -1,5 +1,6 @@
 /** Elige el conector según Ajustes → Conexión y lo comparte con toda la app. */
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { guardado } from "./almacen";
 import { RepositorioLocal } from "./local";
 import { RepositorioServidor, type Conexion } from "./servidor";
 import type { Repositorio } from "./tipos";
@@ -9,7 +10,7 @@ const CLAVE = "redactor.conexion";
 
 export function leerConexion(): ConfigConexion {
   try {
-    const c = JSON.parse(localStorage.getItem(CLAVE) ?? "");
+    const c = JSON.parse(guardado.leer(CLAVE) ?? "");
     if (c?.tipo === "servidor" && c.url && c.correo) return c;
   } catch { /* sin configurar */ }
   return { tipo: "local" };
@@ -56,13 +57,13 @@ export function ProveedorDatos({ children, inicial }: { children: ReactNode; ini
 
   const conectar = useCallback(async (c: ConfigConexion, contrasena?: string, totp?: string) => {
     if (c.tipo === "local") {
-      localStorage.setItem(CLAVE, JSON.stringify(c));
+      guardado.poner(CLAVE, JSON.stringify(c));
       setConexion(c);
       if (local) setRepo(local);
     } else {
       const s = new RepositorioServidor(c);
       await s.entrar(contrasena ?? "", totp);
-      localStorage.setItem(CLAVE, JSON.stringify({ tipo: "servidor", url: c.url, correo: c.correo }));
+      guardado.poner(CLAVE, JSON.stringify({ tipo: "servidor", url: c.url, correo: c.correo }));
       setConexion(c);
       setRepo(s);
     }

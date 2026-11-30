@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Cuestionario } from "@/componentes/Cuestionario";
 import { Boton, Cargando, Encabezado, Mensaje } from "@/componentes/ui";
+import { guardado } from "@/datos/almacen";
 import { useCarga, useDatos } from "@/datos/proveedor";
 import { hoyISO } from "@/motor/contexto";
 import { extraer } from "@/motor/extraccion";
@@ -28,7 +29,7 @@ export default function Nuevo() {
   const { repo } = useDatos();
   const datos = useCarga(async (r) => ({ machotes: await r.machotes(), firmantes: await r.firmantes(), juzgado: await r.juzgado(),
     parciales: (await r.parciales()).bloques, perfil: await r.perfil() }));
-  const [escrito, setEscrito] = useState<string>(() => sessionStorage.getItem(PRELLENADO) ?? "");
+  const [escrito, setEscrito] = useState<string>(() => guardado.leer(PRELLENADO, true) ?? "");
   const [pegar, setPegar] = useState(false);
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export default function Nuevo() {
           : <div className="rounded-lg border border-linea bg-hoja p-4">
             <label htmlFor="escrito" className="etiqueta">Texto del escrito u oficio</label>
             <textarea id="escrito" className="campo min-h-32 text-sm" value={escrito} autoFocus placeholder="Pega aquí el texto completo…"
-              onChange={(e) => { setEscrito(e.target.value); sessionStorage.setItem(PRELLENADO, e.target.value); }} />
+              onChange={(e) => { setEscrito(e.target.value); guardado.poner(PRELLENADO, e.target.value, true); }} />
             {escrito.trim() && <p className="ayuda flex items-center gap-1.5"><Wand2 size={14} aria-hidden />
               {Object.keys(detectado).length ? `Encontré: ${[detectado.causa && `causa ${detectado.causa}`, detectado.delito, detectado.imputados?.[0]?.nombre,
                 detectado.oficio && `oficio ${detectado.oficio}`].filter(Boolean).join(" · ") || "algunos datos"}.` : "No encontré datos en ese texto; puedes seguir sin él."}
@@ -89,7 +90,7 @@ export default function Nuevo() {
         setOcupado(true); setError(null);
         try {
           const p = await repo.crearProyecto({ machote_id: m.id, firmante_id: respuestas.firmante || null, respuestas, escrito: escrito || null });
-          sessionStorage.removeItem(PRELLENADO);
+          guardado.quitar(PRELLENADO, true);
           ir(`/acuerdo/${p.id}`);
         } catch (e: any) { setError(e.message); } finally { setOcupado(false); }
       }} />

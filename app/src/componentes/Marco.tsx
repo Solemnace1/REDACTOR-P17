@@ -2,7 +2,7 @@ import { FilePlus2, Gavel, Home, Settings2, Database, Server } from "lucide-reac
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import { useDatos } from "@/datos/proveedor";
-import { DEMO, MENSAJE_DEMO } from "@/demo";
+import { DEMO } from "@/demo";
 import { cx } from "./ui";
 
 const NAV = [
@@ -13,7 +13,7 @@ const NAV = [
 ];
 
 export function Marco({ children }: { children: ReactNode }) {
-  const { repo } = useDatos();
+  const { repo, local } = useDatos();
   return <div className="min-h-screen md:flex">
     <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-hoja focus:p-2">Saltar al contenido</a>
     <nav aria-label="Principal" className="no-imprimir flex shrink-0 flex-col border-b border-linea bg-hoja md:sticky md:top-0 md:h-screen md:w-60 md:border-b-0 md:border-r">
@@ -36,7 +36,10 @@ export function Marco({ children }: { children: ReactNode }) {
       </div>
     </nav>
     <main id="contenido" className="min-w-0 flex-1 px-5 py-7 md:px-10">
-      {DEMO && <p className="mb-6 rounded-md bg-aviso-claro px-4 py-2.5 text-sm text-aviso"><b>Demo.</b> {MENSAJE_DEMO.replace("Esta es la demo: ", "")} Los datos se quedan en este navegador.</p>}
+      {DEMO && <p className="mb-6 rounded-md bg-aviso-claro px-4 py-2.5 text-sm text-aviso"><b>Demo.</b> Puedes probar todo, pero las descargas (Word y respaldos) solo están en el programa instalado. Los datos se quedan en este navegador.</p>}
+      {local?.soloMemoria && repo?.tipo === "local" && <p role="status" className="mb-6 rounded-md bg-aviso-claro px-4 py-2.5 text-sm text-aviso">
+        Este navegador no permite guardar datos, así que todo funciona pero <b>se borrará al cerrar</b>. Para conservarlo, ábrelo en Chrome, Edge,
+        Firefox o Safari normal (no en modo incógnito ni en una vista previa).</p>}
       {children}
     </main>
   </div>;

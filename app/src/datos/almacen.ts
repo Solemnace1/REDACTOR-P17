@@ -19,19 +19,41 @@ export const escritorio = (): PuenteEscritorio | undefined => (typeof window !==
 
 const BD = "redactor-p17", TIENDA = "archivos", CLAVE = "base.sqlite";
 
+/** Algunos navegadores y vistas previas bloquean el almacenamiento: sin él, la app trabaja en memoria. */
 function idb(): Promise<IDBDatabase> {
   return new Promise((ok, mal) => {
-    const r = indexedDB.open(BD, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore(TIENDA);
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => mal(r.error);
+    const espera = setTimeout(() => mal(new Error("El navegador no respondió al abrir su almacenamiento.")), 4000);
+    try {
+      const r = indexedDB.open(BD, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(TIENDA);
+      r.onsuccess = () => { clearTimeout(espera); ok(r.result); };
+      r.onerror = () => { clearTimeout(espera); mal(r.error); };
+      r.onblocked = () => { clearTimeout(espera); mal(new Error("Almacenamiento bloqueado.")); };
+    } catch (e) { clearTimeout(espera); mal(e); }
   });
+}
+
+/** Lectura y escritura seguras de localStorage / sessionStorage (pueden lanzar SecurityError). */
+export const guardado = {
+  leer(clave: string, sesion = false): string | null {
+    try { return (sesion ? sessionStorage : localStorage).getItem(clave); } catch { return null; }
+  },
+  poner(clave: string, valor: string, sesion = false) {
+    try { (sesion ? sessionStorage : localStorage).setItem(clave, valor); } catch { /* sin almacenamiento */ }
+  },
+  quitar(clave: string, sesion = false) {
+    try { (sesion ? sessionStorage : localStorage).removeItem(clave); } catch { /* sin almacenamiento */ }
+  },
+};
+
+function hayIndexedDB(): boolean {
+  try { return typeof indexedDB !== "undefined" && !!indexedDB; } catch { return false; }
 }
 
 export async function leer(): Promise<Uint8Array | null> {
   const e = escritorio();
   if (e) return e.leerBD();
-  if (typeof indexedDB === "undefined") return null;
+  if (!hayIndexedDB()) throw new Error("Este navegador no permite guardar datos.");
   const db = await idb();
   return new Promise((ok, mal) => {
     const r = db.transaction(TIENDA).objectStore(TIENDA).get(CLAVE);
@@ -43,7 +65,7 @@ export async function leer(): Promise<Uint8Array | null> {
 export async function guardar(bytes: Uint8Array): Promise<void> {
   const e = escritorio();
   if (e) return e.guardarBD(bytes);
-  if (typeof indexedDB === "undefined") return;
+  if (!hayIndexedDB()) throw new Error("Este navegador no permite guardar datos.");
   const db = await idb();
   await new Promise<void>((ok, mal) => {
     const t = db.transaction(TIENDA, "readwrite");
